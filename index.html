@@ -7,7 +7,7 @@
 <description></description>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,600;1,500&family=Merriweather:wght@400;700&family=Be+Vietnam+Pro:wght@400;600;700&family=Montserrat:wght@500;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,600;1,500&family=Merriweather:wght@400;700&family=Be+Vietnam+Pro:wght@400;600;700&family=Montserrat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Pacifico&display=swap" rel="stylesheet">
 <script>/* JSZip embedded offline */
 /*!
 
@@ -328,6 +328,28 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         <input type="text" id="avName" class="hidden" placeholder="VD: Nguyễn Thị Lan" autocomplete="name" maxlength="60">
         <label class="fld card-only hidden" for="avTitle" id="avTitleLbl">Chức vụ</label>
         <input type="text" id="avTitle" class="card-only hidden" placeholder="VD: Trưởng phòng Kinh doanh" autocomplete="organization-title" maxlength="60">
+        <label class="fld card-only hidden" for="avFont">Phông chữ họ tên &amp; chức vụ</label>
+        <select id="avFont" class="card-only hidden">
+          <optgroup label="Sans-serif (hiện đại)">
+            <option value="'Montserrat'" selected>Montserrat</option>
+            <option value="'Be Vietnam Pro'">Be Vietnam Pro</option>
+          </optgroup>
+          <optgroup label="Serif (trang trọng)">
+            <option value="'Playfair Display'">Playfair Display</option>
+            <option value="'Lora'">Lora</option>
+            <option value="'Merriweather'">Merriweather</option>
+          </optgroup>
+          <optgroup label="Chữ viết tay / thư pháp">
+            <option value="'Dancing Script'">Dancing Script</option>
+            <option value="'Great Vibes'">Great Vibes</option>
+            <option value="'Pacifico'">Pacifico</option>
+          </optgroup>
+        </select>
+        <div class="card-only hidden" style="margin-top:10px">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px">
+            <input type="checkbox" id="avUpper" checked> Viết HOA toàn bộ
+          </label>
+        </div>
       </div>
 
       <div class="card" style="margin-top:14px">
@@ -806,14 +828,16 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     A.px=clamp(A.px,-mx,mx);A.py=clamp(A.py,-my,my);
     return {bw:bw,bh:bh,dw:dw,dh:dh,dx:bx+(bw-dw)/2+A.px*size,dy:by+(bh-dh)/2+A.py*size};
   }
-  var AV_FONT='"Be Vietnam Pro",Montserrat,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+  var AV_FONT_FB=',"Be Vietnam Pro",-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+  function avFont(){return ($('#avFont').value||"'Montserrat'")+AV_FONT_FB;}
   // viết 1 dòng chữ vào ô, tự thu nhỏ cỡ chữ cho vừa bề rộng ô
   function cardText(ctx,txt,box,W,H,weight,maxPx,fill,ghost){
     var x=box.cx*W, y=box.cy*H, mw=box.w*W, px=Math.round(maxPx*W);
     ctx.save();
     ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.font=weight+' '+px+'px '+AV_FONT;
-    while(px>10&&ctx.measureText(txt).width>mw){px-=2;ctx.font=weight+' '+px+'px '+AV_FONT;}
+    var ff=avFont();
+    ctx.font=weight+' '+px+'px '+ff;
+    while(px>10&&ctx.measureText(txt).width>mw){px-=2;ctx.font=weight+' '+px+'px '+ff;}
     if(ghost){ctx.globalAlpha=.45;ctx.fillStyle='#ffffff';}
     else{
       ctx.shadowColor='rgba(0,20,60,.55)';ctx.shadowBlur=W*.006;ctx.shadowOffsetY=W*.002;
@@ -833,10 +857,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
     if(A.cardFrame)ctx.drawImage(A.cardFrame,0,0,W,H);
     var nm=($('#avName').value||'').trim(), tt=($('#avTitle').value||'').trim();
-    if(nm)cardText(ctx,nm.toUpperCase(),CARD_NAME,W,H,'700',.058,'gold');
-    else if(preview)cardText(ctx,'HỌ VÀ TÊN',CARD_NAME,W,H,'700',.05,null,true);
-    if(tt)cardText(ctx,tt.toUpperCase(),CARD_TITLE,W,H,'600',.034,'#ffffff');
-    else if(preview)cardText(ctx,'CHỨC VỤ',CARD_TITLE,W,H,'600',.03,null,true);
+    var up=$('#avUpper').checked, U=function(t){return up?t.toUpperCase():t;};
+    if(nm)cardText(ctx,U(nm),CARD_NAME,W,H,'700',.058,'gold');
+    else if(preview)cardText(ctx,U('Họ và tên'),CARD_NAME,W,H,'700',.05,null,true);
+    if(tt)cardText(ctx,U(tt),CARD_TITLE,W,H,'600',.034,'#ffffff');
+    else if(preview)cardText(ctx,U('Chức vụ'),CARD_TITLE,W,H,'600',.03,null,true);
   }
   function drawAvatar(ctx,size,H,preview){
     if(A.kind==='card'){drawCard(ctx,size,H||size*1.5,preview);return;}
@@ -883,6 +908,15 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   });
   $('#avName').addEventListener('input',function(){drawAvatarPreview();});
   $('#avTitle').addEventListener('input',function(){drawAvatarPreview();});
+  // đổi phông: chờ phông tải xong rồi vẽ lại (lần đầu chọn có thể mất 1 nhịp)
+  function avFontChanged(){
+    var f=$('#avFont').value;
+    try{Promise.all([document.fonts.load('700 40px '+f),document.fonts.load('600 40px '+f)])
+      .then(drawAvatarPreview,drawAvatarPreview);}catch(e){}
+    drawAvatarPreview();
+  }
+  $('#avFont').addEventListener('change',avFontChanged);
+  $('#avUpper').addEventListener('change',function(){drawAvatarPreview();});
   function avSyncZoom(){
     $('#avZoom').value=Math.round(A.zoom*100);
     $('#avZoomVal').textContent=Math.round(A.zoom*100)+'%';
@@ -1021,7 +1055,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     cf.onload=function(){A.cardFrame=cf;if(S.mode==='avatar')drawAvatarPreview();};
     cf.src=CARD_FRAME;
     // chờ phông chữ tải xong rồi vẽ lại để tên/chức vụ đúng phông
-    try{Promise.all([document.fonts.load('700 40px "Be Vietnam Pro"'),document.fonts.load('600 40px "Be Vietnam Pro"')])
+    try{Promise.all([document.fonts.load('700 40px "Montserrat"'),document.fonts.load('600 40px "Montserrat"'),document.fonts.load('700 40px "Be Vietnam Pro"')])
       .then(function(){if(S.mode==='avatar')drawAvatarPreview();});}catch(e){}
   })();
   setAvKind(/^#avatar/i.test(location.hash)?'square':'card');
