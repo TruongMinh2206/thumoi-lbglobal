@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,600;1,500&family=Merriweather:wght@400;700&family=Be+Vietnam+Pro:wght@400;600;700&family=Montserrat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Pacifico&display=swap" rel="stylesheet">
-<style>@font-face{font-family:'GilroyLB';font-weight:700;font-style:normal;src:local('SVN-Gilroy Bold'),local('SVN-GilroyBold'),local('SVN-Gilroy-Bold'),local('Gilroy-Bold'),local('Gilroy Bold'),url('fonts/Gilroy-Bold.otf') format('opentype'),url('fonts/Gilroy-Bold.ttf') format('truetype');}
-@font-face{font-family:'GilroyLBM';font-weight:500;font-style:normal;src:local('SVN-Gilroy Medium'),local('SVN-GilroyMedium'),local('SVN-Gilroy-Medium'),local('Gilroy-Medium'),local('Gilroy Medium'),url('fonts/Gilroy-Medium.otf') format('opentype'),url('fonts/Gilroy-Medium.ttf') format('truetype');}
-@font-face{font-family:'GilroyLBS';font-weight:600;font-style:normal;src:local('SVN-Gilroy SemiBold'),local('SVN-GilroySemiBold'),local('SVN-Gilroy-SemiBold'),local('Gilroy-SemiBold'),local('Gilroy SemiBold'),url('fonts/Gilroy-SemiBold.otf') format('opentype'),url('fonts/Gilroy-SemiBold.ttf') format('truetype');}</style>
+<style>@font-face{font-family:'GilroyLB';font-weight:700;font-style:normal;src:local('SVN-Gilroy Bold'),local('SVN-GilroyBold'),local('SVN-Gilroy-Bold'),local('Gilroy-Bold'),local('Gilroy Bold');}
+@font-face{font-family:'GilroyLBM';font-weight:500;font-style:normal;src:local('SVN-Gilroy Medium'),local('SVN-GilroyMedium'),local('SVN-Gilroy-Medium'),local('Gilroy-Medium'),local('Gilroy Medium');}
+@font-face{font-family:'GilroyLBS';font-weight:600;font-style:normal;src:local('SVN-Gilroy SemiBold'),local('SVN-GilroySemiBold'),local('SVN-Gilroy-SemiBold'),local('Gilroy-SemiBold'),local('Gilroy SemiBold');}</style>
 <script>/* JSZip embedded offline */
 /*!
 
@@ -438,7 +438,32 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   <!-- TAB: Ảnh Giáng sinh (tự xoá phông, ghép nhân vật vào quả cầu tuyết) -->
   <div class="grid hidden" id="xmasView">
     <div>
-      <div class="card">
+      <div class="card" style="margin-bottom:14px">
+        <h2>Ảnh Giáng sinh</h2>
+        <div class="seg" id="xmSubSeg">
+          <button data-sub="single" aria-pressed="true">✍️ Tạo từng ảnh</button>
+          <button data-sub="batch" aria-pressed="false">📦 Tạo hàng loạt</button>
+        </div>
+      </div>
+      <div class="card xm-batch hidden" style="margin-bottom:14px">
+        <h2>1 · Danh sách khách &amp; ảnh hàng loạt</h2>
+        <label class="fld" for="xmbNames" style="margin-top:0">Danh sách khách (mỗi dòng 1 người)</label>
+        <textarea id="xmbNames" placeholder="Huyền Trang&#10;Trần Văn Minh | Giám đốc&#10;Lê Hồng Phúc | Founder"></textarea>
+        <div class="hint">Muốn chức danh riêng thì ghi sau dấu <strong>|</strong>, ví dụ <em>Trần Văn Minh | Giám đốc</em>. Không ghi thì dùng chức danh mặc định ở mục 2.</div>
+        <label class="fld">Ảnh khách (chọn nhiều ảnh cùng lúc)</label>
+        <div class="drop" id="xmbDrop">
+          <div><strong>Chọn nhiều ảnh</strong> — ghép theo thứ tự với danh sách</div>
+          <div class="hint">Mẹo: đặt tên file ảnh trùng tên khách (có dấu hay không dấu đều được) rồi chọn <em>Khớp theo tên file</em>.</div>
+        </div>
+        <input type="file" id="xmbInput" accept="image/*" multiple class="hidden">
+        <div class="seg" id="xmbMatchSeg" style="margin-top:10px">
+          <button data-match="order" aria-pressed="true">Khớp theo thứ tự</button>
+          <button data-match="name" aria-pressed="false">Khớp theo tên file</button>
+        </div>
+        <div class="list" id="xmbList"></div>
+        <div class="hint">Mỗi ảnh được tự xoá phông và tự căn vào quả cầu (vài giây/ảnh). Bấm vào một dòng để xem trước người đó.</div>
+      </div>
+      <div class="card xm-single">
         <h2>1 · Ảnh nhân vật</h2>
         <div class="drop" id="xmDrop">
           <div><strong>Bấm chọn ảnh</strong> hoặc kéo thả vào đây</div>
@@ -453,10 +478,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
       <div class="card" style="margin-top:14px">
         <h2>2 · Chức danh &amp; tên khách</h2>
-        <label class="fld" for="xmTitle" style="margin-top:0">Chức danh</label>
+        <label class="fld" for="xmTitle" id="xmTitleLbl" style="margin-top:0">Chức danh</label>
         <input type="text" id="xmTitle" value="CEO" placeholder="VD: CEO" maxlength="40">
-        <label class="fld" for="xmName">Tên khách</label>
-        <input type="text" id="xmName" value="Huyền Trang" placeholder="VD: Huyền Trang" maxlength="60">
+        <label class="fld xm-single" for="xmName">Tên khách</label>
+        <input type="text" id="xmName" class="xm-single" value="Huyền Trang" placeholder="VD: Huyền Trang" maxlength="60">
         <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-top:10px;cursor:pointer">
           <input type="checkbox" id="xmUpper" checked> Viết HOA toàn bộ
         </label>
@@ -466,7 +491,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         <input type="file" id="xmFontInput" accept=".ttf,.otf,.woff,.woff2" multiple class="hidden">
       </div>
 
-      <div class="card" style="margin-top:14px">
+      <div class="card xm-single" style="margin-top:14px">
         <h2>3 · Căn chỉnh nhân vật</h2>
         <label class="fld" style="margin-top:0;display:flex;justify-content:space-between">
           <span>Phóng to / thu nhỏ</span>
@@ -486,9 +511,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           <div class="xm-busy" id="xmBusy"><div class="box"><span class="xm-spin"></span><span id="xmBusyText">Đang xoá phông…</span></div></div>
         </div>
         <div class="row" style="margin-top:14px">
-          <button class="btn primary" id="xmExport">⬇️ Tải ảnh Giáng sinh (PNG)</button>
-          <button class="btn ghost hidden" id="xmShare">📤 Lưu / chia sẻ</button>
+          <button class="btn primary xm-single" id="xmExport">⬇️ Tải ảnh Giáng sinh (PNG)</button>
+          <span class="xm-single"><button class="btn ghost hidden" id="xmShare">📤 Lưu / chia sẻ</button></span>
+          <button class="btn primary xm-batch hidden" id="xmbExport">📦 Tạo tất cả &amp; tải ZIP</button>
         </div>
+        <div class="progress xm-batch hidden"><i id="xmbBar"></i></div>
+        <div class="hint xm-batch hidden" id="xmbText"></div>
         <div class="hint">Ảnh được xoá phông ngay trên máy của bạn, không gửi đi đâu.</div>
       </div>
 
@@ -499,6 +527,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           <li>Điền <strong>chức danh</strong> (mặc định CEO) và <strong>tên khách</strong>.</li>
           <li>Kéo / phóng to để nhân vật nằm đẹp trong quả cầu.</li>
           <li>Bấm <strong>Tải ảnh Giáng sinh</strong> để lưu ảnh về máy.</li>
+          <li><b>Hàng loạt:</b> bấm <em>Tạo hàng loạt</em>, dán danh sách khách (mỗi dòng 1 người, chức danh riêng ghi sau dấu |), chọn nhiều ảnh, bấm <em>Tạo tất cả &amp; tải ZIP</em>.</li>
           <li>Gửi link có đuôi <code>#giangsinh</code> để mở thẳng tab này.</li>
         </ol>
       </details>
@@ -1203,15 +1232,20 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   // Nền mẫu 1500×2000. Quả cầu tuyết: tâm (741.9, 1266.2), vành r≈665 → ảnh người chỉ hiện trong r=650.
   // XMAS_FG = lớp tiền cảnh (nhà tuyết, thiệp, tuyết phía trước, xe trượt + sản phẩm) đặt tại (100,1430), vẽ đè lên người.
   var XM={W:1500,H:2000,cx:741.9,cy:1266.2,r:650,clipBottom:1795,fgX:100,fgY:1430,
-    headX:742,bottomY:1665,topMin:680,maxW:880,headW:275,
+    headX:742,bottomY:1665,topMin:680,topMax:800,maxW:880,headW:275,
     textX:744,titleY:1604,nameY:1682,titleSize:43,nameSize:91,textMaxW:520,
     fontM:"'GilroyLBM', 'Montserrat', sans-serif",fontS:"'GilroyLBS', 'Montserrat', sans-serif"};
   var X={bg:null,bgPrev:null,bgPrevK:0,fg:null,band:null,work:null,faded:null,box:null,base:1,zoom:1,hx:742,hy:700,busyMsg:''};
+  var XB={sub:'single',files:[],urls:[],match:'order',status:{},prev:null,running:false};
   var xmC=$('#xmCanvas'), xmCtx=xmC.getContext('2d');
 
   // ---- bộ xoá phông: MODNet (Apache-2.0) chạy bằng onnxruntime-web ngay trong trình duyệt, ảnh không gửi đi đâu ----
   var RMBG={base:'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/',
-    model:'https://huggingface.co/Xenova/modnet/resolve/main/onnx/model.onnx',cache:'lb-xoaphong-v1',sess:null};
+    // 2 nguồn cùng một file mô hình (đã kiểm tra trùng mã SHA-256): Hugging Face, dự phòng jsDelivr (chia 3 phần)
+    sources:[['https://huggingface.co/Xenova/modnet/resolve/main/onnx/model.onnx'],
+      ['https://cdn.jsdelivr.net/npm/@rmbg/model-modnet@0.0.1/modnet-1.onnx','https://cdn.jsdelivr.net/npm/@rmbg/model-modnet@0.0.1/modnet-2.onnx','https://cdn.jsdelivr.net/npm/@rmbg/model-modnet@0.0.1/modnet-3.onnx']],
+    size:25888640,sha256:'07c308cf0fc7e6e8b2065a12ed7fc07e1de8febb7dc7839d7b7f15dd66584df9',
+    cacheKey:'https://huggingface.co/Xenova/modnet/resolve/main/onnx/model.onnx',cache:'lb-xoaphong-v1',sess:null};
   function rmbgScript(){
     return new Promise(function(res,rej){
       if(window.ort)return res();
@@ -1220,35 +1254,55 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       document.head.appendChild(s);
     });
   }
-  function rmbgModel(onProg){
-    var url=RMBG.model;
-    function net(cache){
-      return fetch(url,{mode:'cors',credentials:'omit'}).then(function(r){
+  function rmbgFetchParts(urls,onProg){
+    var parts=[],got=0;
+    function one(i){
+      if(i>=urls.length){var u=new Uint8Array(got),o=0;for(var k=0;k<parts.length;k++){u.set(parts[k],o);o+=parts[k].length;}return Promise.resolve(u.buffer);}
+      return fetch(urls[i],{mode:'cors',credentials:'omit'}).then(function(r){
         if(!r.ok)throw new Error('tải bộ xoá phông lỗi '+r.status);
-        var total=+(r.headers.get('content-length')||0)||25888640;
-        if(!r.body||!r.body.getReader)return r.arrayBuffer();
-        var rd=r.body.getReader(),parts=[],got=0;
+        if(!r.body||!r.body.getReader)return r.arrayBuffer().then(function(b){var v=new Uint8Array(b);parts.push(v);got+=v.length;if(onProg)onProg(Math.min(.99,got/RMBG.size));});
+        var rd=r.body.getReader();
         function pump(){
           return rd.read().then(function(x){
-            if(x.done){var u=new Uint8Array(got),o=0;for(var i=0;i<parts.length;i++){u.set(parts[i],o);o+=parts[i].length;}return u.buffer;}
-            parts.push(x.value);got+=x.value.length;if(onProg)onProg(Math.min(.99,got/total));
+            if(x.done)return;
+            parts.push(x.value);got+=x.value.length;if(onProg)onProg(Math.min(.99,got/RMBG.size));
             return pump();
           });
         }
         return pump();
-      }).then(function(buf){
-        if(buf.byteLength<1e6)throw new Error('file bộ xoá phông không hợp lệ');
-        if(cache){try{cache.put(url,new Response(buf.slice(0),{headers:{'Content-Type':'application/octet-stream'}})).catch(function(){});}catch(e){}}
-        return buf;
-      });
+      }).then(function(){return one(i+1);});
     }
-    if(!window.caches||!caches.open)return net(null);
-    return caches.open(RMBG.cache).then(function(c){
-      return c.match(url).then(function(hit){
-        if(!hit)return net(c);
-        return hit.arrayBuffer().then(function(b){return b.byteLength>1e6?b:net(c);});
-      },function(){return net(c);});
-    },function(){return net(null);});
+    return one(0);
+  }
+  function rmbgVerify(buf){
+    if(buf.byteLength!==RMBG.size)throw new Error('file bộ xoá phông không đúng');
+    var sub=null;try{sub=window.crypto&&crypto.subtle&&crypto.subtle.digest?crypto.subtle:null;}catch(e){sub=null;}
+    if(!sub)return buf;
+    return sub.digest('SHA-256',buf).then(function(h){
+      var hex=Array.prototype.map.call(new Uint8Array(h),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');
+      if(hex!==RMBG.sha256)throw new Error('file bộ xoá phông không đúng');
+      return buf;
+    },function(){return buf;});
+  }
+  function rmbgModel(onProg){
+    // Cache Storage bị chặn trong một số khung xem trước (iframe sandbox) → bỏ qua, vẫn tải bình thường
+    var cs=null;try{cs=(window.caches&&window.caches.open)?window.caches:null;}catch(e){cs=null;}
+    var lastErr=null;
+    function net(i,cache){
+      if(i>=RMBG.sources.length)return Promise.reject(lastErr||new Error('không tải được bộ xoá phông'));
+      return rmbgFetchParts(RMBG.sources[i],onProg).then(rmbgVerify).then(function(buf){
+        if(cache){try{cache.put(RMBG.cacheKey,new Response(buf.slice(0),{headers:{'Content-Type':'application/octet-stream'}})).catch(function(){});}catch(e){}}
+        return buf;
+      },function(e){lastErr=e;return net(i+1,cache);});
+    }
+    if(!cs)return net(0,null);
+    var op;try{op=cs.open(RMBG.cache);}catch(e){return net(0,null);}
+    return op.then(function(c){
+      return c.match(RMBG.cacheKey).then(function(hit){
+        if(!hit)return net(0,c);
+        return hit.arrayBuffer().then(function(b){return b.byteLength===RMBG.size?b:net(0,c);});
+      },function(){return net(0,c);});
+    },function(){return net(0,null);});
   }
   function rmbgSession(onProg){
     if(RMBG.sess)return RMBG.sess;
@@ -1371,14 +1425,16 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
   function xmSyncZoom(){$('#xmZoom').value=Math.round(X.zoom*100);$('#xmZoomVal').textContent=Math.round(X.zoom*100)+'%';}
   function xmSetZoom(z){X.zoom=clamp(z,.4,2.5);xmSyncZoom();}
+  function xmPlace(b){ // tự căn nhân vật vào quả cầu
+    var bh=b.y1-b.y0,bw=b.x1-b.x0,base=Math.min((XM.bottomY-XM.topMin)/bh,XM.maxW/bw,XM.headW/Math.max(1,b.hw));
+    return {base:base,hx:XM.headX,hy:Math.min(XM.topMax,XM.bottomY-bh*base)}; // ảnh chỉ có đầu: không để mặt tụt xuống dưới chữ
+  }
   function xmAutoFit(){
     if(!X.box)return;
-    var b=X.box,bh=b.y1-b.y0,bw=b.x1-b.x0;
-    X.base=Math.min((XM.bottomY-XM.topMin)/bh,XM.maxW/bw,XM.headW/Math.max(1,b.hw));
-    X.zoom=1;X.hx=XM.headX;X.hy=XM.bottomY-bh*X.base;
+    var pl=xmPlace(X.box);X.base=pl.base;X.zoom=1;X.hx=pl.hx;X.hy=pl.hy;
     xmSyncZoom();
   }
-  function xmFinish(work,km,applyMatte){
+  function xmBuild(work,km,applyMatte){
     var cut=(km&&applyMatte)?rmbgApply(work,km):work, box;
     if(km&&km.box){
       var fx=work.width/km.w,fy=work.height/km.h,b=km.box;
@@ -1386,7 +1442,17 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }else{
       box={x0:0,y0:0,x1:work.width,y1:work.height,hc:work.width/2,hw:work.width*.45};
     }
-    X.box=box;X.faded=xmFade(cut,box);xmAutoFit();xmRender();
+    return {faded:xmFade(cut,box),box:box};
+  }
+  // xoá phông 1 ảnh → {faded, box, kind:'removed'|'alpha'|'raw'}
+  function xmCutout(work,auto,onProg,onInfer){
+    var own=xmSmallAlpha(work);
+    if(own.cut>.03){var r=xmBuild(work,rmbgKeepMain(own.a,own.w,own.h,false),false);r.kind='alpha';return Promise.resolve(r);}
+    if(!auto){var r2=xmBuild(work,null,false);r2.kind='raw';return Promise.resolve(r2);}
+    return rmbgRun(work,onProg,onInfer).then(function(res){var r3=xmBuild(work,rmbgKeepMain(res.a,res.w,res.h,true),true);r3.kind='removed';return r3;});
+  }
+  function xmFinish(work,km,applyMatte){
+    var r=xmBuild(work,km,applyMatte);X.box=r.box;X.faded=r.faded;xmAutoFit();xmRender();
   }
   function xmSetBusy(msg){
     X.busyMsg=msg||'';
@@ -1395,26 +1461,17 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function xmStatus(html){$('#xmStatus').innerHTML=html;}
   var xmJob=0;
   function xmProcess(work){
-    var job=++xmJob;
+    var job=++xmJob,auto=$('#xmAuto').checked;
     X.work=work;
-    var own=xmSmallAlpha(work);
-    if(own.cut>.03){ // ảnh đã có nền trong suốt
-      xmSetBusy('');xmFinish(work,rmbgKeepMain(own.a,own.w,own.h,false),false);
-      xmStatus('✅ Ảnh đã có nền trong suốt nên dùng luôn, không cần xoá phông.');return;
-    }
-    if(!$('#xmAuto').checked){
-      xmSetBusy('');xmFinish(work,null,false);
-      xmStatus('Đang dùng ảnh gốc (không xoá phông). Bật lại ô <strong>Tự động xoá phông</strong> nếu cần.');return;
-    }
-    X.faded=null;X.box=null;
-    xmSetBusy(RMBG.sess?'Đang xoá phông…':'Đang tải bộ xoá phông…');xmRender();
-    rmbgRun(work,function(p){if(job===xmJob)xmSetBusy('Đang tải bộ xoá phông… '+Math.round(p*100)+'%');},
+    if(auto&&xmSmallAlpha(work).cut<=.03){X.faded=null;X.box=null;xmSetBusy(RMBG.sess?'Đang xoá phông…':'Đang tải bộ xoá phông…');xmRender();}
+    xmCutout(work,auto,function(p){if(job===xmJob)xmSetBusy('Đang tải bộ xoá phông… '+Math.round(p*100)+'%');},
       function(){if(job===xmJob)xmSetBusy('Đang xoá phông…');})
-    .then(function(res){
+    .then(function(r){
       if(job!==xmJob)return;
-      xmFinish(work,rmbgKeepMain(res.a,res.w,res.h,true),true);
-      xmSetBusy('');
-      xmStatus('✅ Đã xoá phông, chỉ giữ nhân vật chính. Kéo ảnh trên bản xem trước để chỉnh vị trí nếu cần.');
+      X.box=r.box;X.faded=r.faded;xmAutoFit();xmSetBusy('');xmRender();
+      xmStatus(r.kind==='alpha'?'✅ Ảnh đã có nền trong suốt nên dùng luôn, không cần xoá phông.'
+        :r.kind==='raw'?'Đang dùng ảnh gốc (không xoá phông). Bật lại ô <strong>Tự động xoá phông</strong> nếu cần.'
+        :'✅ Đã xoá phông, chỉ giữ nhân vật chính. Kéo ảnh trên bản xem trước để chỉnh vị trí nếu cần.');
     }).catch(function(err){
       if(job!==xmJob)return;
       try{console.error(err);}catch(e){}
@@ -1452,8 +1509,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if(w>XM.textMaxW){size=Math.max(12,size*XM.textMaxW/w);ctx.font=weight+' '+size+'px '+fam;}
     return size;
   }
-  function xmDrawText(ctx){
-    var title=xmCase(($('#xmTitle').value||'').trim()),name=xmCase(($('#xmName').value||'').trim());
+  function xmDrawText(ctx,T){
+    var title=xmCase((T.title||'').trim()),name=xmCase((T.name||'').trim());
     ctx.save();ctx.fillStyle='#ffffff';ctx.textAlign='center';ctx.textBaseline='alphabetic';
     ctx.shadowColor='rgba(0,20,70,.3)';ctx.shadowBlur=6;ctx.shadowOffsetY=1;
     var nameTop=XM.nameY-XM.nameSize*.7;
@@ -1468,7 +1525,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
     ctx.restore();
   }
-  function xmDraw(ctx,k,preview){
+  function xmSingleP(){return X.faded&&X.box?{faded:X.faded,box:X.box,s:X.base*X.zoom,hx:X.hx,hy:X.hy}:null;}
+  function xmSingleT(){return {title:$('#xmTitle').value||'',name:$('#xmName').value||''};}
+  function xmDraw(ctx,k,preview,P,T,hint){
     ctx.setTransform(k,0,0,k,0,0);
     ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
     if(!X.bg){ctx.fillStyle='#0b2a6b';ctx.fillRect(0,0,XM.W,XM.H);return;}
@@ -1480,17 +1539,14 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     ctx.save();
     ctx.beginPath();ctx.arc(XM.cx,XM.cy,XM.r,0,Math.PI*2);ctx.clip();
     ctx.beginPath();ctx.rect(0,0,XM.W,XM.clipBottom);ctx.clip();
-    if(X.faded&&X.box){
-      var s=X.base*X.zoom;
-      ctx.drawImage(X.faded,X.hx-X.box.hc*s,X.hy-X.box.y0*s,X.faded.width*s,X.faded.height*s);
-    }
+    if(P){ctx.drawImage(P.faded,P.hx-P.box.hc*P.s,P.hy-P.box.y0*P.s,P.faded.width*P.s,P.faded.height*P.s);}
     if(X.band)ctx.drawImage(X.band.c,X.band.x,X.band.y);
     ctx.restore();
     if(X.fg)ctx.drawImage(X.fg,XM.fgX,XM.fgY);
-    xmDrawText(ctx);
-    if(preview&&!X.faded&&!X.busyMsg){
+    xmDrawText(ctx,T);
+    if(preview&&hint&&!X.busyMsg){
       ctx.save();ctx.font="600 42px 'Be Vietnam Pro', Arial, sans-serif";ctx.textAlign='center';ctx.textBaseline='middle';
-      var t='Bấm vào quả cầu để chọn ảnh',tw=ctx.measureText(t).width;
+      var t=hint,tw=ctx.measureText(t).width;
       ctx.fillStyle='rgba(1,20,60,.55)';roundRect(ctx,XM.cx-tw/2-34,1040,tw+68,88,44);ctx.fill();
       ctx.fillStyle='#fff';ctx.fillText(t,XM.cx,1086);ctx.restore();
     }
@@ -1498,7 +1554,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   var xmRaf=0;
   function xmRender(){
     if(xmRaf)return;
-    xmRaf=requestAnimationFrame(function(){xmRaf=0;if(S.mode!=='xmas')return;xmDraw(xmCtx,xmC.width/XM.W,true);});
+    xmRaf=requestAnimationFrame(function(){
+      xmRaf=0;if(S.mode!=='xmas')return;
+      var k=xmC.width/XM.W;
+      if(XB.sub==='batch'){var pv=XB.prev;xmDraw(xmCtx,k,true,pv?pv.P:null,pv?pv.T:xmbFirstT(),pv?'':'Bấm vào tên trong danh sách để xem trước');}
+      else{var P=xmSingleP();xmDraw(xmCtx,k,true,P,xmSingleT(),P?'':'Bấm vào quả cầu để chọn ảnh');}
+    });
   }
 
   // ---- font Gilroy Medium / SemiBold ----
@@ -1551,6 +1612,15 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       if(skipped.length)toast('Không nhận được: '+skipped.join(', ')+' (tên file cần có chữ Medium hoặc SemiBold)');
     });
   };
+  // Nếu repo GitHub có thư mục fonts/ (Gilroy-Bold/Medium/SemiBold .otf hoặc .ttf) thì mọi máy đều dùng được Gilroy
+  function gilFromRepo(){
+    try{var org=(typeof self.origin==='string')?self.origin:location.origin;if(!/^https?:$/.test(location.protocol)||!org||org==='null')return Promise.resolve();}catch(e){return Promise.resolve();}
+    return Promise.all([['GilroyLB','Bold'],['GilroyLBM','Medium'],['GilroyLBS','SemiBold']].map(function(f){
+      if(fontOk(f[0],GIL_W[f[0]]))return null;
+      var ff=new FontFace(f[0],"url('fonts/Gilroy-"+f[1]+".otf') format('opentype'), url('fonts/Gilroy-"+f[1]+".ttf') format('truetype')",{weight:GIL_W[f[0]],style:'normal'});
+      return ff.load().then(function(x){document.fonts.add(x);try{render();}catch(e){}}).catch(function(){});
+    }));
+  }
   function xmRestoreFonts(){
     return Promise.all(Object.keys(GIL_KEY).map(function(fam){
       if(fontOk(fam,GIL_W[fam]))return null;
@@ -1563,7 +1633,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   // ---- thao tác ----
   wireDrop('#xmDrop','#xmInput',xmLoadFile);
   $('#xmAuto').addEventListener('change',function(){if(X.work)xmProcess(X.work);});
-  ['#xmTitle','#xmName'].forEach(function(id){$(id).addEventListener('input',xmRender);});
+  ['#xmTitle','#xmName'].forEach(function(id){$(id).addEventListener('input',function(){xmRender();if(XB.sub==='batch')xmbRender();});});
   $('#xmUpper').addEventListener('change',xmRender);
   $('#xmZoom').oninput=function(){xmSetZoom(+this.value/100);xmRender();};
   $('#xmReset').onclick=function(){xmAutoFit();xmRender();};
@@ -1584,7 +1654,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function xmSnap(){var c=xmCenter();xmStart={n:c.n,x:c.x,y:c.y,d:c.d,zoom:X.zoom,hx:X.hx,hy:X.hy};}
   xmC.addEventListener('pointerdown',function(e){
     xmMoved=false;
-    if(!X.faded)return; // chưa có ảnh: sự kiện click bên dưới sẽ mở hộp chọn ảnh
+    if(XB.sub==='batch'||!X.faded)return; // chưa có ảnh: sự kiện click bên dưới sẽ mở hộp chọn ảnh
     e.preventDefault();
     try{xmC.setPointerCapture(e.pointerId);}catch(err){}
     xmPts[e.pointerId]={x:e.clientX,y:e.clientY};xmSnap();
@@ -1605,12 +1675,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   xmC.addEventListener('pointercancel',xmEnd);
   // mở hộp chọn ảnh bằng click (trên điện thoại chỉ mở được khi chạm xong)
   xmC.addEventListener('click',function(e){
-    if(xmMoved||X.busyMsg)return;
+    if(xmMoved||X.busyMsg||XB.sub==='batch')return;
     var r=xmC.getBoundingClientRect(),tx=(e.clientX-r.left)*XM.W/r.width,ty=(e.clientY-r.top)*XM.H/r.height;
     if(!X.faded||Math.sqrt((tx-XM.cx)*(tx-XM.cx)+(ty-XM.cy)*(ty-XM.cy))<XM.r){$('#xmInput').value='';$('#xmInput').click();}
   });
   xmC.addEventListener('wheel',function(e){
-    if(!X.faded)return;
+    if(!X.faded||XB.sub==='batch')return;
     e.preventDefault();xmSetZoom(X.zoom*(e.deltaY<0?1.06:1/1.06));xmRender();
   },{passive:false});
 
@@ -1619,9 +1689,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function xmBlob(cb){
     if(X.busyMsg){toast('Đang xoá phông, chờ một chút nhé');return;}
     if(!X.faded){toast('Hãy chọn ảnh nhân vật trước');return;}
+    var P=xmSingleP(),T=xmSingleT();
     xmFontsReady().then(function(){
       var c=document.createElement('canvas');c.width=XM.W;c.height=XM.H;
-      xmDraw(c.getContext('2d'),1,false);
+      xmDraw(c.getContext('2d'),1,false,P,T,'');
       c.toBlob(function(b){if(b)cb(b);else toast('Không tạo được ảnh, hãy thử lại');},'image/png');
     });
   }
@@ -1637,11 +1708,138 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     };
   }
 
+
+  // ---- tạo hàng loạt ----
+  function xmKey(s){
+    s=(s||'').replace(/\.[^.]+$/,'');
+    try{s=s.normalize('NFD');}catch(e){}
+    return s.replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,'');
+  }
+  function xmbList(){
+    var def=($('#xmTitle').value||'').trim();
+    return ($('#xmbNames').value||'').split(/\r?\n/).map(function(line){
+      var t=line.trim();if(!t)return null;
+      var p=t.split(/\s*[|\t]\s*/),name=(p[0]||'').trim(),title=p.length>1?p.slice(1).join(' ').trim():'';
+      return name?{name:name,title:title||def}:null;
+    }).filter(Boolean);
+  }
+  function xmbFirstT(){var l=xmbList();return l.length?{title:l[0].title,name:l[0].name}:{title:$('#xmTitle').value||'',name:''};}
+  function xmbFileIdx(i,it){
+    if(XB.match==='name'){
+      var key=xmKey(it.name),j;
+      if(!key)return -1;
+      for(j=0;j<XB.files.length;j++)if(xmKey(XB.files[j].name)===key)return j;
+      for(j=0;j<XB.files.length;j++){var n=xmKey(XB.files[j].name);if(n&&(n.indexOf(key)>=0||key.indexOf(n)>=0))return j;}
+      return -1;
+    }
+    return i<XB.files.length?i:-1;
+  }
+  function xmbRender(){
+    var list=xmbList(),box=$('#xmbList');
+    if(!list.length){box.innerHTML='<div style="padding:14px;color:var(--muted);font-size:13px">Chưa có tên khách nào.</div>';return;}
+    var rows=list.map(function(it,i){
+      var j=xmbFileIdx(i,it),st=XB.status[i];
+      var th=j>=0?'<img class="thumb" src="'+XB.urls[j]+'" alt="">':'<span class="thumb" style="display:inline-block"></span>';
+      var pill=j<0?'<span class="pill no">thiếu ảnh</span>':st==='run'?'<span class="pill">đang làm…</span>':st==='ok'?'<span class="pill ok">xong</span>':st==='err'?'<span class="pill no">lỗi</span>':'<span class="pill ok">có ảnh</span>';
+      return '<tr data-i="'+i+'" style="cursor:pointer" title="Bấm để xem trước"><td>'+(i+1)+'</td><td>'+th+'</td><td>'+escapeHtml(it.name)+'<div style="font-size:11px;color:var(--muted)">'+escapeHtml(it.title||'')+'</div></td><td>'+pill+'</td></tr>';
+    }).join('');
+    box.innerHTML='<table><thead><tr><th>#</th><th>Ảnh</th><th>Khách</th><th>Trạng thái</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  }
+  function xmbMake(i,it,onProg,onInfer){ // trả về {P,T} của 1 khách
+    var j=xmbFileIdx(i,it);
+    if(j<0)return Promise.reject(new Error('thiếu ảnh'));
+    return readImage(XB.files[j]).then(function(im){
+      return xmCutout(xmWorkCanvas(im),$('#xmAuto').checked,onProg,onInfer);
+    }).then(function(r){
+      var pl=xmPlace(r.box);
+      return {P:{faded:r.faded,box:r.box,s:pl.base,hx:pl.hx,hy:pl.hy},T:{title:it.title,name:it.name},kind:r.kind};
+    });
+  }
+  // bấm 1 dòng để xem trước người đó
+  $('#xmbList').addEventListener('click',function(e){
+    var tr=e.target.closest('tr[data-i]');if(!tr||XB.running)return;
+    var i=+tr.dataset.i,it=xmbList()[i];if(!it)return;
+    if(xmbFileIdx(i,it)<0){toast('Khách này chưa có ảnh');return;}
+    xmSetBusy(RMBG.sess?'Đang xoá phông…':'Đang tải bộ xoá phông…');xmRender();
+    xmbMake(i,it,function(p){xmSetBusy('Đang tải bộ xoá phông… '+Math.round(p*100)+'%');},function(){xmSetBusy('Đang xoá phông…');})
+      .then(function(v){XB.prev=v;xmSetBusy('');xmRender();})
+      .catch(function(err){xmSetBusy('');toast('Không xử lý được ảnh này: '+((err&&err.message)||''));});
+  });
+  wireDrop('#xmbDrop','#xmbInput',function(files){
+    XB.urls.forEach(function(u){try{URL.revokeObjectURL(u);}catch(e){}});
+    XB.files=files;XB.urls=files.map(function(f){return URL.createObjectURL(f);});XB.status={};XB.prev=null;
+    $('#xmbDrop').firstElementChild.innerHTML='Đã chọn <strong>'+files.length+' ảnh</strong>. Bấm để chọn lại';
+    xmbRender();xmRender();
+  },true);
+  $('#xmbNames').addEventListener('input',function(){XB.status={};xmbRender();if(!XB.prev)xmRender();});
+  $('#xmbMatchSeg').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    XB.match=b.dataset.match;XB.status={};
+    $$('#xmbMatchSeg button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    xmbRender();
+  });
+  function xmbUniq(used,name){
+    var base='GiangSinh_'+(safeName(name)||'khach'),n=base,k=2;
+    while(used[n])n=base+'_'+(k++);
+    used[n]=1;return n+'.png';
+  }
+  $('#xmbExport').onclick=function(){
+    if(XB.running)return;
+    var list=xmbList();
+    if(!list.length){toast('Hãy nhập danh sách khách');$('#xmbNames').focus();return;}
+    if(!XB.files.length){toast('Hãy chọn ảnh khách');return;}
+    XB.running=true;XB.status={};$('#xmbExport').disabled=true;
+    var zip=new JSZip(),bar=$('#xmbBar'),txt=$('#xmbText'),used={},ok=0,bad=[],i=0;
+    bar.style.width='0%';xmbRender();
+    function step(){
+      if(i>=list.length){
+        xmSetBusy('');
+        if(!ok){txt.textContent='Không tạo được ảnh nào. '+(bad.length?'Lỗi / thiếu ảnh: '+bad.join(', '):'');XB.running=false;$('#xmbExport').disabled=false;return;}
+        txt.textContent='Đang nén ZIP…';
+        zip.generateAsync({type:'blob'}).then(function(blob){
+          saveFile(blob,'AnhGiangSinh_LBGLOBAL_'+ok+'anh.zip');
+          txt.textContent='Hoàn tất: '+ok+'/'+list.length+' ảnh.'+(bad.length?' Lỗi / thiếu ảnh: '+bad.join(', '):'');
+        }).catch(function(){txt.textContent='Nén ZIP lỗi, hãy thử lại.';})
+        .then(function(){XB.running=false;$('#xmbExport').disabled=false;});
+        return;
+      }
+      var it=list[i],lbl=(i+1)+'/'+list.length+' · '+it.name;
+      XB.status[i]='run';xmbRender();
+      txt.textContent='Đang làm '+lbl+'…';xmSetBusy(lbl+' · đang xoá phông…');
+      xmbMake(i,it,function(p){txt.textContent='Đang tải bộ xoá phông… '+Math.round(p*100)+'%';xmSetBusy('Đang tải bộ xoá phông… '+Math.round(p*100)+'%');},
+        function(){xmSetBusy(lbl+' · đang xoá phông…');})
+      .then(function(v){
+        var c=document.createElement('canvas');c.width=XM.W;c.height=XM.H;
+        xmDraw(c.getContext('2d'),1,false,v.P,v.T,'');
+        XB.prev=v;xmRender();
+        return new Promise(function(res,rej){c.toBlob(function(b){b?res(b):rej(new Error('không tạo được ảnh'));},'image/png');});
+      }).then(function(blob){
+        zip.file(xmbUniq(used,it.name),blob);ok++;XB.status[i]='ok';
+      }).catch(function(err){
+        XB.status[i]='err';bad.push(it.name+(err&&err.message==='thiếu ảnh'?' (thiếu ảnh)':''));
+      }).then(function(){
+        i++;bar.style.width=Math.round(i/list.length*100)+'%';xmbRender();
+        setTimeout(step,30);
+      });
+    }
+    xmFontsReady().then(step);
+  };
+  function setXmSub(sub){
+    XB.sub=sub;
+    $$('#xmSubSeg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.sub===sub?'true':'false');});
+    $$('.xm-single').forEach(function(e){e.classList.toggle('hidden',sub!=='single');});
+    $$('.xm-batch').forEach(function(e){e.classList.toggle('hidden',sub!=='batch');});
+    $('#xmTitleLbl').textContent=sub==='batch'?'Chức danh mặc định':'Chức danh';
+    if(sub==='batch')xmbRender();
+    xmRender();
+  }
+  $('#xmSubSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&!XB.running)setXmSub(b.dataset.sub);});
+
   (function xmInit(){
     X.band=xmMakeBand();
     var bg=new Image();bg.onload=function(){X.bg=bg;X.bgPrev=null;xmRender();};bg.src=XMAS_BG;
     var fg=new Image();fg.onload=function(){X.fg=fg;xmRender();};fg.src=XMAS_FG;
-    xmRestoreFonts().then(xmFontsReady).then(function(){xmFontStatus();xmRender();});
+    xmRestoreFonts().then(xmFontsReady).then(gilFromRepo).then(function(){xmFontStatus();xmRender();});
   })();
 
   var FONT_KEY='lb_font_gilroy_v1';
